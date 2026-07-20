@@ -1,0 +1,15 @@
+.env
+data/
+*.db
+*.wav
+*.mp3
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+.vscode/
+.idea/
+.DS_Store

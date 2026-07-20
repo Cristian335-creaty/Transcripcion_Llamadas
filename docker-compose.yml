@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        WHISPER_MODEL: "${WHISPER_MODEL:-base}"
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "sqlite:////app/data/jobs.db"
+      STORAGE_DIR: "/app/data/audio"
+      MODEL_DIR: "/models"
+      # Para que estas variables se puedan cambiar desde la terminal tienen que
+      # estar aquí: compose solo pasa al contenedor lo que aparece en este
+      # bloque o en env_file.
+      ENGINE: "${ENGINE:-faster_whisper}"
+      WHISPER_MODEL: "${WHISPER_MODEL:-base}"
+    volumes:
+      - datos:/app/data
+    restart: unless-stopped
+
+volumes:
+  datos:

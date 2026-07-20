@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+pydantic-settings>=2.6
+sqlalchemy>=2.0
+faster-whisper>=1.1
+
+# Los tests van en el mismo requirements y quedan dentro de la imagen. No es lo
+# ideal para producción, pero permite correr `docker compose run --rm api pytest`
+# sin instalar Python en la máquina. Para un prototipo el cambio vale la pena.
+pytest>=8.0
+httpx>=0.27
